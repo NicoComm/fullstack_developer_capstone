@@ -67,7 +67,7 @@ Servicio Express que lee y escribe en MongoDB. Al arrancar, borra las coleccione
 
 | Ruta | Qué hace |
 |---|---|
-| `GET /fetchDealers` | Todas las concesionarias |
+| `GET /fetchDealers` | Todas las concesionarias, o las de un estado con `?state=Texas` |
 | `GET /fetchDealers/:id` | Una concesionaria |
 | `GET /fetchReviews` | Todas las reseñas |
 | `GET /fetchReviews/dealer/:id` | Reseñas de una concesionaria |
@@ -103,11 +103,8 @@ cd server/djangoapp/microservices
 python -m venv venv
 venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-$env:NLTK_DATA = "$PWD"
 python -m flask run --port 5050
 ```
-
-`NLTK_DATA` indica dónde está el diccionario de VADER incluido en el repositorio.
 
 **3. Frontend y Django**
 
@@ -129,7 +126,5 @@ Abre <http://localhost:8000>. Las dos variables son necesarias porque `server/dj
 
 ## Limitaciones conocidas
 
-- El filtro de concesionarias por estado devuelve todas: en `server/database/app.js` la ruta `/fetchDealers` está definida dos veces y siempre responde la primera, que no filtra.
-- `logout` borra el usuario en el navegador, pero no cierra la sesión en Django.
 - Si el servicio de sentimiento no responde, falla la carga de las reseñas.
 - La configuración es de desarrollo (`DEBUG = True`, clave secreta en el código y sin protección CSRF). No está lista para producción.
