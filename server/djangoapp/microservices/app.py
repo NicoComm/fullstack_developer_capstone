@@ -1,7 +1,13 @@
+import os
+
+import nltk
 from flask import Flask
 from nltk.sentiment import SentimentIntensityAnalyzer
 import json
 app = Flask("Sentiment Analyzer")
+
+# The VADER lexicon ships in ./sentiment, next to this file
+nltk.data.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 sia = SentimentIntensityAnalyzer()
 
